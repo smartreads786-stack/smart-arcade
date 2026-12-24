@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="SMART ARCADE — free mobile-friendly arcade games. Play Neon Runner, collect coins and beat your high score.">
+<title>SMART ARCADE — Play Beyond Limits</title>
+<style>
+:root{--bg:#080b18;--panel:#111831;--cyan:#48e7ff;--pink:#ff4fc8;--gold:#ffd45c;--white:#f5f7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20265a 0,#080b18 55%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px clamp(16px,5vw,64px);border-bottom:1px solid #ffffff18;background:#080b18d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font-weight:1000;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--cyan)}nav{display:flex;gap:22px}nav a{color:#cbd2ec;text-decoration:none;font-size:14px;font-weight:700}nav a:hover{color:var(--cyan)}
+.hero{max-width:1180px;margin:auto;padding:54px 22px 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.kicker{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:14px 0}.hero h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 28px #ff4fc855}.hero p{color:#aeb8d8;line-height:1.7;max-width:520px}
+.btn{border:0;border-radius:12px;padding:13px 21px;font-weight:900;cursor:pointer;color:#07101e;background:linear-gradient(100deg,var(--cyan),#9cf6ff);box-shadow:0 7px 24px #48e7ff2b}.btn.secondary{background:#202a49;color:white;border:1px solid #ffffff20;box-shadow:none}
+.hero-art{height:275px;border:1px solid #48e7ff44;border-radius:26px;background:linear-gradient(145deg,#171d43,#101329);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 0 55px #4c58ff22}
+.hero-art:before,.hero-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #48e7ff44;transform:rotate(45deg);box-shadow:0 0 35px #48e7ff22}.hero-art:after{width:170px;height:170px;border-color:#ff4fc877}
+.trophy{font-size:100px;filter:drop-shadow(0 0 24px #48e7ff);z-index:1;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px)}}
+.section{max-width:1180px;margin:25px auto;padding:0 22px}.section h2{font-size:26px;margin:0 0 16px}.muted{color:#98a4c8}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game-card{background:linear-gradient(145deg,#151d3a,#0e1429);border:1px solid #ffffff18;border-radius:19px;padding:18px;min-height:170px;transition:.2s}.game-card:hover{transform:translateY(-4px);border-color:#48e7ff88}.game-icon{font-size:38px}.game-card h3{margin:10px 0 5px}.game-card p{margin:0;color:#9da9ca;font-size:13px;line-height:1.5}
+.play-area{margin-top:20px;background:#0d1328;border:1px solid #48e7ff44;border-radius:22px;padding:16px;box-shadow:0 15px 50px #0006}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stats{display:flex;gap:10px}.stat{background:#1a2444;border-radius:10px;padding:8px 12px;font-size:13px;color:#cbd6f5}.stat b{color:var(--gold)}
+#game{display:block;width:100%;height:min(60vh,470px);min-height:300px;background:#090d1e;border-radius:14px;touch-action:none}
+.controls{display:flex;justify-content:center;gap:12px;margin-top:13px;flex-wrap:wrap}.control{min-width:70px;padding:12px 17px;border-radius:12px;background:#202b50;color:white;border:1px solid #48e7ff55;font-size:19px;font-weight:900;touch-action:manipulation}
+.hint{text-align:center;color:#8f9bbb;font-size:12px;margin:11px 0 0}.footer{text-align:center;color:#7783a8;border-top:1px solid #ffffff15;padding:26px 12px;margin-top:42px;font-size:12px}
+@media(max-width:760px){nav{gap:12px}nav a{font-size:12px}.hero{grid-template-columns:1fr;padding-top:36px}.hero-art{height:190px}.games{grid-template-columns:1fr 1fr}.game-card{min-height:150px}}
+@media(max-width:430px){.brand{font-size:17px}nav a:nth-child(2){display:none}.games{grid-template-columns:1fr}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SMART <span>ARCADE</span></div><nav><a href="#home">Home</a><a href="#games">Games</a><a href="#runner">Play Now</a></nav></header>
+<main>
+<section class="hero" id="home"><div><div class="kicker">YOUR NEXT LEVEL STARTS HERE</div><h1>PLAY BEYOND<br><em>LIMITS.</em></h1><p>Jump into exciting arcade challenges. Collect coins, dodge obstacles and beat your high score — made for phones and computers.</p><a href="#runner"><button class="btn">PLAY NEON RUNNER ↗</button></a></div><div class="hero-art"><div class="trophy">🏆</div></div></section>
+<section class="section" id="games"><h2>Featured Games</h2><p class="muted">Choose your challenge.</p><div class="games">
+<article class="game-card"><div class="game-icon">🏃</div><h3>Neon Runner 3D</h3><p>Switch lanes, jump over barriers and collect glowing coins.</p></article>
+<article class="game-card"><div class="game-icon">🪙</div><h3>Coin Rush</h3><p>Collect as many coins as you can while the speed increases.</p></article>
+<article class="game-card"><div class="game-icon">⚡</div><h3>Arcade Challenge</h3><p>Quick reflexes, endless action and a new high score to chase.</p></article>
+</div></section>
+<section class="section" id="runner"><div class="game-top"><div><h2 style="margin:0">NEON RUNNER</h2><div class="muted" style="font-size:12px">Dodge • Jump • Collect</div></div><div class="stats"><div class="stat">SCORE <b id="score">0</b></div><div class="stat">COINS <b id="coins">0</b></div><div class="stat">BEST <b id="best">0</b></div></div></div>
+<div class="play-area"><canvas id="game" aria-label="Neon Runner game canvas"></canvas><div class="controls"><button class="control" id="left" aria-label="Move left">◀</button><button class="control" id="jump">JUMP ▲</button><button class="control" id="slide">SLIDE ▼</button><button class="control" id="right" aria-label="Move right">▶</button></div><div class="controls"><button class="btn" id="start">START GAME</button><button class="btn secondary" id="pause">PAUSE</button><button class="btn secondary" id="restart">RESTART</button></div><p class="hint">Mobile: swipe left/right to change lanes, swipe up to jump, swipe down to slide. Keyboard: ← → ↑ ↓ or A D W S.</p></div>
+</section>
+</main>
+<footer class="footer">© <span id="year"></span> SMART ARCADE · Free games, endless fun.</footer>
+<script>
+(()=>{
+const c=document.getElementById('game'),ctx=c.getContext('2d');let W=800,H=440,dpr=1;
+function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(c);resize();
+const $=id=>document.getElementById(id);let running=false,over=false,score=0,coins=0,best=Number(localStorage.getItem('smartArcadeBest')||0),lane=0,objects=[],last=0,spawn=0,speed=260,jump=0,slide=0;
+$('best').textContent=best;$('year').textContent=new Date().getFullYear();
+const lanes=[-1,0,1],rand=(a,b)=>Math.random()*(b-a)+a;
+function reset(){score=0;coins=0;lane=0;objects=[];spawn=0;speed=260;jump=0;slide=0;over=false;update();draw()}
+function update(){$('score').textContent=Math.floor(score);$('coins').textContent=coins;$('best').textContent=best}
+function addObject(){let ln=lanes[Math.floor(Math.random()*3)];objects.push({lane:ln,z:1,type:Math.random()<.34?'coin':'block',kind:Math.random()<.5?'barrier':'gate'})}
+function move(n){if(!running)return;lane=Math.max(-1,Math.min(1,lane+n))}
+function hop(){if(running&&jump<=0)jump=.75}
+function duck(){if(running)slide=.55}
+function key(e){if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')move(-1);if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')move(1);if(e.key==='ArrowUp'||e.key.toLowerCase()==='w'||e.key===' ')hop();if(e.key==='ArrowDown'||e.key.toLowerCase()==='s')duck()}
+window.addEventListener('keydown',key);
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('jump').onclick=hop;$('slide').onclick=duck;
+$('start').onclick=()=>{if(over)reset();running=true;last=performance.now();requestAnimationFrame(loop)};
+$('pause').onclick=()=>{running=false};
+$('restart').onclick=()=>{running=false;reset()};
+let sx=0,sy=0;c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId)});c.addEventListener('pointerup',e=>{let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy<0)hop();else duck()});
+function project(z,ln){let t=1-z,y=H*.25+t*t*H*.75;let center=W/2+ln*(W*.08+t*W*.24);let scale=.25+t*1.1;return{x:center,y,scale}}
+function draw(){ctx.clearRect(0,0,W,H);let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#11183a');sky.addColorStop(1,'#080b18');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#171d42';ctx.beginPath();ctx.moveTo(W*.36,H*.25);ctx.lineTo(W*.64,H*.25);ctx.lineTo(W*.98,H);ctx.lineTo(W*.02,H);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#48e7ff55';ctx.lineWidth=2;for(let i=-1;i<=1;i+=2){ctx.beginPath();ctx.moveTo(W/2+i*W*.045,H*.25);ctx.lineTo(W/2+i*W*.48,H);ctx.stroke()}
+for(let i=0;i<12;i++){let z=(i/12+(score/160%1))%1,t=z*z,y=H*.25+t*H*.75;ctx.strokeStyle='#48e7ff'+(Math.round(20+t*65).toString(16).padStart(2,'0'));ctx.beginPath();ctx.moveTo(W/2-W*.045-t*W*.43,y);ctx.lineTo(W/2+W*.045+t*W*.43,y);ctx.stroke()}
+objects.sort((a,b)=>a.z-b.z).forEach(o=>{let p=project(o.z,o.lane),s=p.scale;if(o.type==='coin'){ctx.fillStyle='#ffd45c';ctx.shadowColor='#ffd45c';ctx.shadowBlur=15*s;ctx.beginPath();ctx.arc(p.x,p.y-25*s,9*s,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff0a0';ctx.lineWidth=2*s;ctx.stroke()}else{ctx.fillStyle=o.kind==='barrier'?'#ff4fc8':'#ff9d4d';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=14*s;ctx.fillRect(p.x-19*s,p.y-35*s,38*s,35*s);ctx.shadowBlur=0;ctx.strokeStyle='#fff8';ctx.strokeRect(p.x-19*s,p.y-35*s,38*s,35*s)}});
+let p=project(.02,lane),py=p.y-38-(jump>0?Math.sin((.75-jump)/.75*Math.PI)*75:0);ctx.save();ctx.translate(p.x,py);ctx.scale(1,slide>0?.55:1);ctx.shadowColor='#48e7ff';ctx.shadowBlur=20;ctx.fillStyle='#48e7ff';ctx.fillRect(-13,-20,26,34);ctx.fillStyle='#f5f7ff';ctx.beginPath();ctx.arc(0,-29,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff4fc8';ctx.fillRect(-15,10,11,18);ctx.fillRect(4,10,11,18);ctx.restore();
+if(!running){ctx.fillStyle='#050817aa';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='900 25px system-ui';ctx.fillText(over?'GAME OVER':'READY TO RUN',W/2,H/2-5);ctx.font='14px system-ui';ctx.fillStyle='#b8c7ed';ctx.fillText(over?'Tap RESTART or START GAME':'Press START GAME to play',W/2,H/2+24)}
+}
+function end(){running=false;over=true;best=Math.max(best,Math.floor(score));localStorage.setItem('smartArcadeBest',best);update();draw()}
+function loop(now){if(!running)return;let dt=Math.min((now-last)/1000,.04);last=now;score+=dt*10;speed+=dt*3;spawn-=dt;if(spawn<=0){addObject();spawn=rand(.65,1.05)*Math.max(.48,260/speed)}
+if(jump>0)jump=Math.max(0,jump-dt);if(slide>0)slide=Math.max(0,slide-dt);
+for(let o of objects){o.z-=dt*speed/650;if(o.z<.08&&o.z>-.04){if(o.lane===lane){if(o.type==='coin'){coins++;score+=25;o.z=-1}else if((o.kind==='barrier'&&jump<=0)||(o.kind==='gate'&&slide<=0)){end();return}}}}
+objects=objects.filter(o=>o.z>-.1);update();draw();requestAnimationFrame(loop)}
+draw();
+})();
+</script>
+</body></html>
