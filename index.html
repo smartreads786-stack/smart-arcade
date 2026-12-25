@@ -43,6 +43,20 @@ header{display:flex;align-items:center;justify-content:space-between;padding:17p
 .game-tools{display:grid;gap:12px;margin:18px 0 20px}.game-search{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #34436f;background:#0c132a;color:#fff;font-size:16px;outline:none}.game-search:focus{border-color:var(--cyan)}
 .genre-list{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px}.genre-chip{white-space:nowrap;border:1px solid #34436f;background:#151e3b;color:#cbd6f5;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}.genre-chip.active{background:linear-gradient(100deg,var(--cyan),#9cf6ff);color:#07101e}
 .game-card{position:relative;overflow:hidden}.game-card .game-tag{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:7px;background:#202b50;color:#9fefff;font-size:10px;font-weight:900}.game-card[hidden]{display:none}.catalog-note{margin-top:18px;padding:16px;border:1px solid #48e7ff33;border-radius:15px;background:#101a34;color:#b9c7e8;line-height:1.6;font-size:13px}.catalog-note a{color:var(--cyan);font-weight:900}.no-games{display:none;color:#ffd45c;padding:14px;text-align:center}
+
+/* GameMonetize catalog */
+.gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gm-card{background:linear-gradient(145deg,#172344,#10162b);border:1px solid #48e7ff35;border-radius:18px;overflow:hidden}
+.gm-art{height:112px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 20%,#344b80,#111831 72%)}
+.gm-info{padding:14px}.gm-info h3{margin:0 0 6px;font-size:17px}.gm-info p{margin:0 0 12px;color:#aeb8d8;font-size:12px;line-height:1.5}
+.gm-play{width:100%;border:0;border-radius:10px;padding:11px;background:linear-gradient(100deg,var(--cyan),#9cf6ff);color:#07101e;font-weight:900}
+.gm-player{display:none;margin-top:18px;padding:12px;border:1px solid #48e7ff66;background:#0d1328;border-radius:18px}
+.gm-player.active{display:block}.gm-player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.gm-frame{width:100%;height:min(68vh,650px);min-height:320px;border:0;border-radius:12px;background:#050817}
+.gm-close{background:#273354;color:white;border:1px solid #ffffff33;border-radius:9px;padding:9px 12px;font-weight:800}
+@media(max-width:760px){.gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.gm-grid{grid-template-columns:1fr}.gm-art{height:100px}}
+
 </style>
 </head>
 <body>
@@ -69,6 +83,21 @@ header{display:flex;align-items:center;justify-content:space-between;padding:17p
 <div class="play-area"><canvas id="game" aria-label="Neon Runner game canvas"></canvas><div class="controls"><button class="control" id="left" aria-label="Move left">◀</button><button class="control" id="jump">JUMP ▲</button><button class="control" id="slide">SLIDE ▼</button><button class="control" id="right" aria-label="Move right">▶</button></div><div class="controls"><button class="btn" id="start">START GAME</button><button class="btn secondary" id="pause">PAUSE</button><button class="btn secondary" id="restart">RESTART</button></div><p class="hint">Mobile: swipe left/right to change lanes, swipe up to jump, swipe down to slide. Keyboard: ← → ↑ ↓ or A D W S.</p></div>
 </section>
 </main>
+
+<section class="section" id="gm-catalog">
+<h2>GameMonetize Arcade</h2>
+<p class="muted">Play full-size HTML5 games on your phone or computer.</p>
+<div class="gm-grid">
+<article class="gm-card"><div class="gm-art">🏎️</div><div class="gm-info"><h3>Formula Velocity: Grand Rush 3D</h3><p>High-speed 3D formula racing.</p><button class="gm-play" onclick="playGM('Formula Velocity: Grand Rush 3D','https://html5.gamemonetize.co/7gle5v2ptjyfabrfgsissm6dvdklaocu/')">PLAY NOW</button></div></article>
+<article class="gm-card"><div class="gm-art">🚘</div><div class="gm-info"><h3>Velocity X</h3><p>3D street racing with cars, bikes and trucks.</p><button class="gm-play" onclick="playGM('Velocity X','https://html5.gamemonetize.co/i0fzz38hdnbhn6fe6wmpqv906q7fxeez/')">PLAY NOW</button></div></article>
+<article class="gm-card"><div class="gm-art">⚽</div><div class="gm-info"><h3>Mini Soccer 3D</h3><p>Fast 4v4 football matches and tournaments.</p><button class="gm-play" onclick="playGM('Mini Soccer 3D','https://html5.gamemonetize.co/ydb5z2mbz7bd4hfks1vdjrqp0vg91a9a/')">PLAY NOW</button></div></article>
+<article class="gm-card"><div class="gm-art">🥅</div><div class="gm-info"><h3>Penalty Shootout Pro</h3><p>Swipe to curve the ball past the goalkeeper.</p><button class="gm-play" onclick="playGM('Penalty Shootout Pro','https://html5.gamemonetize.co/aq5n535322psg9u9au8x1stomwbr6ge9/')">PLAY NOW</button></div></article>
+<article class="gm-card"><div class="gm-art">🎯</div><div class="gm-info"><h3>Blockcraft Shooter 2027</h3><p>Team-based action shooter challenge.</p><button class="gm-play" onclick="playGM('Blockcraft Shooter 2027','https://html5.gamemonetize.co/gih1dwd2w1lv1jdui1rehq7flm1y89rk/')">PLAY NOW</button></div></article>
+<article class="gm-card"><div class="gm-art">🟢</div><div class="gm-info"><h3>Slime Jump: Crown Quest</h3><p>Jump through colorful platform levels.</p><button class="gm-play" onclick="playGM('Slime Jump: Crown Quest','https://html5.gamemonetize.co/qv3a9n2x1eb4ln212n0kyb6xd6xx0unu/')">PLAY NOW</button></div></article>
+</div>
+<div class="gm-player" id="gmPlayer"><div class="gm-player-head"><b id="gmTitle">Now Playing</b><button class="gm-close" onclick="closeGM()">CLOSE ✕</button></div><iframe class="gm-frame" id="gmFrame" title="GameMonetize game" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope" allowfullscreen></iframe><p class="hint">If the game does not load, use the close button and try again.</p></div>
+</section>
+
 <footer class="footer">© <span id="year"></span> SMART ARCADE · Free games, endless fun.</footer>
 <script>
 (()=>{
@@ -139,4 +168,14 @@ guessStart();tttStart();memoryStart();
 <script>
 (()=>{const s=document.getElementById("gameSearch"),cards=[...document.querySelectorAll("#gameCards .game-card")],chips=[...document.querySelectorAll(".genre-chip")],empty=document.getElementById("noGames");let genre="all";function filter(){const q=s.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const a=(c.dataset.title+" "+c.textContent).toLowerCase().includes(q),b=genre==="all"||(c.dataset.categories||"").split(" ").includes(genre);c.hidden=!(a&&b);if(!c.hidden)n++});empty.style.display=n?"none":"block"}s.addEventListener("input",filter);chips.forEach(b=>b.addEventListener("click",()=>{genre=b.dataset.genre;chips.forEach(x=>x.classList.toggle("active",x===b));filter()}));})();
 </script>
+
+<script>
+function playGM(title,url){
+ const box=document.getElementById('gmPlayer'),frame=document.getElementById('gmFrame');
+ document.getElementById('gmTitle').textContent='NOW PLAYING: '+title;
+ frame.src=url;box.classList.add('active');box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeGM(){const frame=document.getElementById('gmFrame');frame.src='about:blank';document.getElementById('gmPlayer').classList.remove('active')}
+</script>
+
 </body></html>
