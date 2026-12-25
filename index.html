@@ -196,11 +196,12 @@ function closeGM(){const frame=document.getElementById('gmFrame');frame.src='abo
 
 
 <script>
-let b2048=[],s2048=0;
-function g2048Start(){b2048=Array(16).fill(0);s2048=0;g2048Add();g2048Add();g2048Draw()}
+let b2048=[],s2048=0,g2048Over=false;
+function g2048Start(){b2048=Array(16).fill(0);s2048=0;g2048Over=false;g2048Add();g2048Add();g2048Draw()}
 function g2048Add(){let a=b2048.map((v,i)=>v? -1:i).filter(i=>i>=0);if(a.length)b2048[a[Math.floor(Math.random()*a.length)]]=Math.random()<.9?2:4}
-function g2048Draw(){let el=document.getElementById('g2048');if(!el)return;el.innerHTML=b2048.map(v=>'<div style="height:68px;display:grid;place-items:center;border-radius:8px;background:'+(v?'#345078':'#111a33')+';color:white;font-size:22px;font-weight:900">'+(v||'')+'</div>').join('');document.getElementById('g2048status').textContent='Score: '+s2048+' · '+(b2048.includes(2048)?'You reached 2048!':'Keep going!')}
-function g2048Move(dir){let old=b2048.join(',');for(let k=0;k<4;k++){let ids=[];for(let j=0;j<4;j++)ids.push(dir==='left'?k*4+j:dir==='right'?k*4+3-j:dir==='up'?j*4+k:(3-j)*4+k);let a=ids.map(i=>b2048[i]).filter(Boolean),out=[];for(let j=0;j<a.length;j++){if(a[j]===a[j+1]){out.push(a[j]*2);s2048+=a[j]*2;j++}else out.push(a[j])}while(out.length<4)out.push(0);ids.forEach((id,j)=>b2048[id]=out[j])}if(old!==b2048.join(','))g2048Add();g2048Draw()}
+function g2048HasMoves(){if(b2048.includes(0))return true;for(let r=0;r<4;r++)for(let col=0;col<4;col++){let i=r*4+col;if(col<3&&b2048[i]===b2048[i+1])return true;if(r<3&&b2048[i]===b2048[i+4])return true}return false}
+function g2048Draw(){let el=document.getElementById('g2048');if(!el)return;el.innerHTML=b2048.map(v=>'<div style="height:68px;display:grid;place-items:center;border-radius:8px;background:'+(v?'#345078':'#111a33')+';color:white;font-size:22px;font-weight:900">'+(v||'')+'</div>').join('');document.getElementById('g2048status').textContent='Score: '+s2048+' · '+(b2048.includes(2048)?'You reached 2048!':g2048Over?'Game over — no moves left. Start a new game.':'Keep going!')}
+function g2048Move(dir){if(g2048Over||b2048.includes(2048))return;let old=b2048.join(',');for(let k=0;k<4;k++){let ids=[];for(let j=0;j<4;j++)ids.push(dir==='left'?k*4+j:dir==='right'?k*4+3-j:dir==='up'?j*4+k:(3-j)*4+k);let a=ids.map(i=>b2048[i]).filter(Boolean),out=[];for(let j=0;j<a.length;j++){if(a[j]===a[j+1]){out.push(a[j]*2);s2048+=a[j]*2;j++}else out.push(a[j])}while(out.length<4)out.push(0);ids.forEach((id,j)=>b2048[id]=out[j])}if(old!==b2048.join(',')){g2048Add();if(!b2048.includes(2048)&&!g2048HasMoves())g2048Over=true}g2048Draw()}
 document.addEventListener('keydown',e=>{if(!document.getElementById('mini-2048')?.classList.contains('active'))return;let d={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(d){e.preventDefault();g2048Move(d)}});
 let moleScore=0,moleTime=20,moleTimer=null,molePos=0;
 function moleDraw(){let el=document.getElementById('moleGrid');el.innerHTML=Array.from({length:9},(_,i)=>'<button class="mini-btn" style="height:70px;font-size:27px" onclick="moleHit('+i+')">'+(i===molePos?'🐹':'🕳️')+'</button>').join('')}
