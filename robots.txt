@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smart-arcade-cy9.pages.dev/sitemap.xml
